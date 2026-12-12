@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista previa · Descripción de curso · Simulation & Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1A377F;--tinta:#14203F;--ambar:#F59E0B;--gris:#5A6B85;--linea:#E3E9F2;--fondo:#F4F7FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.5;overflow-x:hidden;touch-action:manipulation}
+img,video{display:block;max-width:100%}
+.aviso-prev{background:var(--tinta);color:#fff;font-size:12px;text-align:center;padding:8px 14px}
+.aviso-prev b{color:var(--ambar)}
+
+/* ---------- ficha simulada (solo contexto) ---------- */
+.ficha{max-width:1120px;margin:0 auto;padding:22px 18px 30px;display:grid;gap:22px}
+.ficha .foto{border:1px solid var(--linea);border-radius:12px;overflow:hidden;background:#fff}
+.ficha small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.ficha h1{font-size:24px;line-height:1.2;margin:6px 0 10px;font-weight:700}
+.ficha .precio{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.ficha .precio b{font-size:28px}
+.ficha .precio s{color:#C0392B;font-size:15px}
+.ficha label{font-size:13px;font-weight:600;display:block;margin:12px 0 6px}
+.ficha select{width:100%;font-size:16px;padding:12px;border:1px solid var(--linea);border-radius:8px;background:#fff;font-family:inherit}
+.ficha .btn{display:block;width:100%;margin-top:16px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:15px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.ficha .nota{font-size:12px;color:var(--gris);margin-top:10px}
+@media(min-width:860px){.ficha{grid-template-columns:1fr 1fr;align-items:start;padding-top:36px}}
+
+/* ---------- DESCRIPCIÓN PRAXIS (st-desc) ---------- */
+.st-desc{border-top:1px solid var(--linea)}
+.st-desc .in{max-width:1120px;margin:0 auto;padding:0 18px}
+.st-desc .kick{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ambar)}
+.st-desc h2{font-size:28px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin:8px 0 12px}
+.st-desc h2 em{font-style:normal;color:var(--navy)}
+.st-desc p.lead{color:var(--gris);font-size:15px;max-width:640px}
+.st-desc section{padding:52px 0}
+.vid{position:relative;border-radius:14px;overflow:hidden;background:#0d1530;aspect-ratio:16/9}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .tag{position:absolute;left:12px;bottom:12px;background:rgba(20,32,63,.82);color:#fff;font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:6px;backdrop-filter:blur(4px)}
+
+/* A · Atención */
+.a-hero{padding:0!important;position:relative;color:#fff;background:#0d1530}
+.a-hero .vid{border-radius:0;aspect-ratio:auto;height:78vh;max-height:620px;min-height:440px}
+.a-hero .vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,21,48,.15) 0%,rgba(13,21,48,.55) 45%,rgba(13,21,48,.94) 100%)}
+.a-hero .txt{position:absolute;left:0;right:0;bottom:0;z-index:2}
+.a-hero .txt .in{padding-bottom:30px}
+.a-hero h2{color:#fff;font-size:32px;max-width:620px}
+.a-hero h2 em{color:var(--ambar)}
+.a-hero p{color:rgba(255,255,255,.86);font-size:15px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:6px 12px;color:#fff;background:rgba(255,255,255,.06)}
+.cita{padding:44px 0 8px!important}
+.cita blockquote{font-size:23px;line-height:1.3;font-weight:600;max-width:760px;letter-spacing:-.01em}
+.cita blockquote span{box-shadow:inset 0 -.32em 0 rgba(245,158,11,.35)}
+.cita cite{display:block;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:12px}
+
+/* I · Interés */
+.i-proc{background:var(--tinta);color:#fff;margin-top:40px}
+.i-proc h2{color:#fff}.i-proc h2 em{color:var(--ambar)}
+.i-proc p.lead{color:rgba(255,255,255,.72)}
+.i-grid{display:grid;gap:26px;margin-top:26px}
+.pasos{list-style:none;border-top:1px solid rgba(255,255,255,.14)}
+.pasos li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.pasos .n{font-size:13px;font-weight:700;color:var(--ambar);padding-top:2px}
+.pasos b{display:block;font-size:16px;margin-bottom:3px}
+.pasos p{font-size:13.5px;color:rgba(255,255,255,.72)}
+@media(min-width:860px){.i-grid{grid-template-columns:1.1fr 1fr;align-items:center}}
+.galeria{display:grid;gap:12px;margin-top:22px}
+@media(min-width:760px){.galeria{grid-template-columns:repeat(3,1fr)}}
+
+/* D · Deseo */
+.d-conf{background:var(--fondo)}
+.d-grid{display:grid;gap:12px;margin-top:24px}
+.d-grid .it{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:18px;display:grid;grid-template-columns:38px 1fr;gap:12px}
+.d-grid .ic{width:38px;height:38px;border-radius:10px;background:#EEF2FB;display:grid;place-items:center}
+.d-grid b{display:block;font-size:15px;margin-bottom:2px}
+.d-grid p{font-size:13.5px;color:var(--gris)}
+@media(min-width:760px){.d-grid{grid-template-columns:repeat(3,1fr)}}
+.avales{margin-top:26px;background:var(--navy);color:#fff;border-radius:14px;padding:20px 18px}
+.avales small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ambar);margin-bottom:12px}
+.avales .ents{display:flex;flex-wrap:wrap;gap:8px}
+.avales .ents span{font-size:13px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 12px}
+.avales .ents span i{font-style:normal;font-weight:400;opacity:.75;font-size:11.5px;margin-left:4px}
+.cmp{margin-top:26px;border:1px solid var(--linea);border-radius:12px;overflow:hidden;background:#fff}
+.cmp table{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:12px 10px;text-align:center;color:var(--gris);font-weight:700}
+.cmp th.st{background:var(--navy);color:#fff}
+.cmp td{padding:12px 10px;border-top:1px solid var(--linea)}
+.cmp td:nth-child(2){background:#EEF2FB;text-align:center;font-weight:700;color:var(--navy)}
+.cmp td:nth-child(3){text-align:center;color:var(--gris)}
+
+/* testimonios */
+.t-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.nota-g{display:flex;align-items:center;gap:10px;font-weight:700;font-size:26px}
+.nota-g span{font-size:13px;color:var(--gris);font-weight:500}
+.est{color:var(--ambar);letter-spacing:2px;font-size:15px}
+.t-row{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding-bottom:10px;scrollbar-width:none}
+.t-row::-webkit-scrollbar{display:none}
+.t{scroll-snap-align:start;border:1px solid var(--linea);border-radius:12px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.t p{font-size:14px;line-height:1.55}
+.t .q{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:13px}
+.t .av{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.t .q small{display:block;color:var(--gris);font-size:11.5px}
+@media(min-width:760px){.t-row{grid-auto-columns:calc((100% - 24px)/3)}}
+.flechas{display:flex;gap:8px}
+.flechas button{width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);background:#fff;font-size:18px;cursor:pointer;color:var(--tinta)}
+
+/* FAQ */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--linea)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 30px 16px 0;font-weight:600;font-size:15px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:4px;top:12px;font-size:22px;color:var(--navy);font-weight:400}
+.faq details[open] summary:after{content:"–"}
+.faq details p{padding:0 0 16px;color:var(--gris);font-size:14px}
+
+/* A · Acción */
+.acc{position:relative;color:#fff;padding:0!important;margin-top:10px}
+.acc .vid{border-radius:0;aspect-ratio:auto;height:460px}
+.acc .vid:after{content:"";position:absolute;inset:0;background:rgba(13,21,48,.78)}
+.acc .txt{position:absolute;inset:0;z-index:2;display:flex;align-items:center}
+.acc h2{color:#fff;font-size:30px;max-width:620px}
+.acc h2 em{color:var(--ambar)}
+.acc p{color:rgba(255,255,255,.85);max-width:540px;font-size:15px}
+.acc .bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acc a{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;border-radius:10px;padding:14px 22px}
+.acc a.p{background:var(--ambar);color:var(--tinta)}
+.acc a.s{border:1px solid rgba(255,255,255,.5);color:#fff}
+.acc .mini{font-size:12.5px;color:rgba(255,255,255,.7);margin-top:14px}
+
+@media(min-width:860px){
+ .st-desc h2{font-size:38px}
+ .a-hero h2{font-size:46px}
+ .cita blockquote{font-size:30px}
+ .st-desc section{padding:72px 0}
+ .acc h2{font-size:40px}
+}
+</style>
+</head>
+<body>
+<div class="aviso-prev">Vista previa PRAXIS · <b>descripción con código para todos los cursos</b> · ejemplo sobre ACLS</div>
+
+<!-- Ficha simulada: solo para ubicar la descripción -->
+<div class="ficha">
+ <div class="foto"><img src="ficha.jpg" alt="Certificación ACLS"></div>
+ <div>
+  <small>Certificaciones AHA®</small>
+  <h1>Certificación ACLS + eBook</h1>
+  <div class="precio"><b>$350.000</b><s>$400.000</s></div>
+  <label>Elegir fecha de cursada</label>
+  <select><option>Lunes 14 y Martes 15 de Diciembre 2026</option><option>Jueves 18 y Viernes 19 de Febrero 2027</option></select>
+  <label>Sede</label>
+  <select><option>Córdoba Capital</option></select>
+  <button class="btn" onclick="document.querySelector('.st-desc').scrollIntoView({behavior:'smooth'})">Inscribirme</button>
+  <p class="nota">↓ Debajo de este botón empieza la descripción nueva.</p>
+ </div>
+</div>
+
+<!-- ========== DESCRIPCIÓN CON CÓDIGO (AIDA) ========== -->
+<div class="st-desc" data-curso="ACLS" data-entidad="American Heart Association (AHA)">
+
+ <!-- A · ATENCIÓN -->
+ <section class="a-hero">
+  <div class="vid"><video src="v-rescate.mp4" poster="v-rescate.jpg" muted loop playsinline preload="metadata"></video></div>
+  <div class="txt"><div class="in">
+   <div class="kick">Certificación internacional · <span class="js-curso">ACLS</span></div>
+   <h2>En una emergencia no se improvisa. <em>Se actúa con entrenamiento.</em></h2>
+   <p>Capacitación 100 % presencial, con simulación clínica de alta fidelidad e instructores autorizados por la <span class="js-entidad">American Heart Association (AHA)</span>.</p>
+   <div class="chips"><span>100 % presencial</span><span>Simulación de alta fidelidad</span><span>Certificación internacional</span><span>Material de estudio incluido</span></div>
+  </div></div>
+ </section>
+
+ <section class="cita"><div class="in">
+  <blockquote>“La capacidad de respuesta <span>se entrena antes</span> de enfrentar al paciente real.”</blockquote>
+  <cite>Simulation &amp; Training · Córdoba</cite>
+ </div></section>
+
+ <!-- I · INTERÉS -->
+ <section class="i-proc"><div class="in">
+  <div class="kick">Cómo es la capacitación</div>
+  <h2>De la teoría <em>al escenario real</em></h2>
+  <p class="lead">Un proceso claro, de principio a fin, para que llegue preparado y salga certificado.</p>
+  <div class="i-grid">
+   <ol class="pasos">
+    <li><span class="n">01</span><div><b>Material de estudio antes de cursar</b><p>Al inscribirse recibe el acceso al eBook (o el libro físico) para llegar con la base teórica.</p></div></li>
+    <li><span class="n">02</span><div><b>Clases teórico-prácticas</b><p>Con instructores certificados y actualizados por la entidad de cada curso.</p></div></li>
+    <li><span class="n">03</span><div><b>Simulación de escenarios reales</b><p>Práctica en equipo con simuladores de alta fidelidad: evaluar, priorizar y actuar.</p></div></li>
+    <li><span class="n">04</span><div><b>Examen y certificación internacional</b><p>Al aprobar obtiene su certificación. Si no aprueba, recupera sin cargo.</p></div></li>
+   </ol>
+   <div class="vid"><video src="v-trauma.mp4" poster="v-trauma.jpg" muted loop playsinline preload="metadata"></video><span class="tag">Práctica real · simulación de trauma</span></div>
+  </div>
+ </div></section>
+
+ <section class="gal"><div class="in">
+  <div class="kick">Así se entrena en S&amp;T</div>
+  <h2>Práctica, equipo y <em>toma de decisiones</em></h2>
+  <p class="lead">Escenas reales de nuestras capacitaciones: cada alumno practica, no solo mira.</p>
+  <div class="galeria">
+   <div class="vid"><video src="v-incendio.mp4" poster="v-incendio.jpg" muted loop playsinline preload="metadata"></video><span class="tag">Escenario con víctimas múltiples</span></div>
+   <div class="vid"><video src="v-equipo.mp4" poster="v-equipo.jpg" muted loop playsinline preload="metadata"></video><span class="tag">Trabajo en equipo</span></div>
+   <div class="vid"><video src="v-rescate.mp4" poster="v-rescate.jpg" muted loop playsinline preload="metadata"></video><span class="tag">Evaluación y manejo del paciente</span></div>
+  </div>
+ </div></section>
+
+ <!-- D · DESEO -->
+ <section class="d-conf"><div class="in">
+  <div class="kick">Por qué formarse con nosotros</div>
+  <h2>Una certificación que <em>lo respalda</em></h2>
+  <p class="lead">Centro de formación autorizado, con trayectoria formando a profesionales de la salud y primeros respondientes.</p>
+  <div class="d-grid">
+   <div class="it"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A377F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.3 7 22l5-3 5 3-1.2-8.7"/></svg></span><div><b>Validez internacional</b><p>Certificación avalada por la entidad correspondiente a cada curso.</p></div></div>
+   <div class="it"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A377F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Instructores certificados</b><p>Profesionales con experiencia real en emergencias, autorizados por la entidad.</p></div></div>
+   <div class="it"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A377F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><b>Simuladores de última generación</b><p>Práctica de habilidades en simulación clínica de alta fidelidad.</p></div></div>
+   <div class="it"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A377F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Grupos reducidos</b><p>Hasta 6 alumnos por instructor, para que cada uno practique.</p></div></div>
+   <div class="it"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A377F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><div><b>Recuperación sin cargo</b><p>Si no aprueba el examen, lo recupera sin costo tras revisar los contenidos.</p></div></div>
+   <div class="it"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A377F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>Reprogramación</b><p>Si no puede asistir, su cupo pasa a la próxima fecha disponible.</p></div></div>
+  </div>
+
+  <div class="avales"><small>Centro autorizado por</small>
+   <div class="ents"><span>AHA<i>American Heart Association</i></span><span>NAEMT</span><span>SCCM</span><span>Stop the Bleed®<i>ACS</i></span><span>ECSI</span></div>
+  </div>
+
+  <div class="cmp"><table>
+   <thead><tr><th style="text-align:left;padding-left:14px">&nbsp;</th><th class="st">S&amp;T</th><th>Curso solo teórico</th></tr></thead>
+   <tbody>
+    <tr><td>Práctica con simuladores</td><td>✓</td><td>No</td></tr>
+    <tr><td>Escenarios reales en equipo</td><td>✓</td><td>No</td></tr>
+    <tr><td>Instructores autorizados por la entidad</td><td>✓</td><td>No siempre</td></tr>
+    <tr><td>Certificación internacional</td><td>✓</td><td>No siempre</td></tr>
+    <tr><td>Recuperación sin cargo</td><td>✓</td><td>No</td></tr>
+   </tbody>
+  </table></div>
+ </div></section>
+
+ <!-- Testimonios -->
+ <section class="test"><div class="in">
+  <div class="t-head">
+   <div><div class="kick">Opiniones reales</div><h2>Lo que dicen quienes <em>se formaron con nosotros</em></h2>
+    <div class="nota-g">5,0 <span class="est">★★★★★</span><span>Opiniones en Google</span></div></div>
+   <div class="flechas"><button aria-label="Anterior" onclick="mov(-1)">←</button><button aria-label="Siguiente" onclick="mov(1)">→</button></div>
+  </div>
+  <div class="t-row" id="tRow">
+   <div class="t"><span class="est">★★★★★</span><p>Realicé la capacitación en PHTLS: una experiencia gratificante, con casos prácticos y teóricos, amplia gama de dispositivos y un trato excelente desde el inicio. Volvería a realizarla. ¡Recomendado!</p><div class="q"><span class="av">Y</span><div>Yair Reartes<small>Reseña en Google</small></div></div></div>
+   <div class="t"><span class="est">★★★★★</span><p>Excelentes profesionales, muy didácticos al transmitir los conocimientos. Todo nuestro equipo feliz de participar del entrenamiento BLS. Lo recomiendo.</p><div class="q"><span class="av">P</span><div>Pablo Evangelista<small>Reseña en Google</small></div></div></div>
+   <div class="t"><span class="est">★★★★★</span><p>Excelente actualización de conceptos y fundamentos, y la práctica lo mejor. Nos recuerdan lo importante del trabajo en equipo y los tiempos.</p><div class="q"><span class="av">M</span><div>Marcelo Gutiérrez<small>Reseña en Google</small></div></div></div>
+   <div class="t"><span class="est">★★★★★</span><p>Gran centro de capacitación continua, excelente personal y ambiente. Simuladores y material de alta fidelidad, súper recomendados.</p><div class="q"><span class="av">R</span><div>Rafael Lajmanovich<small>Reseña en Google</small></div></div></div>
+   <div class="t"><span class="est">★★★★★</span><p>Los instructores muy profesionales y las instalaciones muy cómodas, adaptadas perfectamente para cada práctica. 100% recomendable.</p><div class="q"><span class="av">C</span><div>Cristian Rivarola<small>Reseña en Google</small></div></div></div>
+   <div class="t"><span class="est">★★★★★</span><p>Excelentes capacitaciones. ¡Instructores de lo mejor! Felicitaciones.</p><div class="q"><span class="av">M</span><div>María Jimena Argañaras<small>Reseña en Google</small></div></div></div>
+  </div>
+ </div></section>
+
+ <!-- FAQ corta -->
+ <section style="padding-top:10px"><div class="in faq">
+  <div class="kick">Antes de inscribirse</div>
+  <h2>Preguntas <em>frecuentes</em></h2>
+  <details><summary>¿Los cursos son presenciales?</summary><p>Sí, todas nuestras capacitaciones son 100 % presenciales.</p></details>
+  <details><summary>¿Qué recibo al inscribirme?</summary><p>El acceso al eBook (o el libro físico) para estudiar antes de la capacitación presencial.</p></details>
+  <details><summary>¿Qué pasa si desapruebo el examen?</summary><p>Puede recuperarlo luego de una revisión de los contenidos, sin cargo.</p></details>
+  <details><summary>Si no puedo asistir, ¿se puede reprogramar?</summary><p>Sí, de acuerdo con nuestra política de reprogramación, el cupo puede reasignarse a la próxima fecha disponible.</p></details>
+ </div></section>
+
+ <!-- A · ACCIÓN -->
+ <section class="acc">
+  <div class="vid"><video src="v-equipo.mp4" poster="v-equipo.jpg" muted loop playsinline preload="metadata"></video></div>
+  <div class="txt"><div class="in">
+   <div class="kick">Cupos limitados por fecha</div>
+   <h2>Cuando cada segundo cuenta, <em>la preparación hace la diferencia.</em></h2>
+   <p>Elija su fecha y asegure su lugar en la próxima capacitación de <span class="js-curso">ACLS</span>.</p>
+   <div class="bts"><a class="p" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Elegir fecha e inscribirme</a><a class="s" href="https://wa.me/5493512122709" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+   <div class="mini">¿Es para un equipo o institución? Consulte por convenios.</div>
+  </div></div>
+ </section>
+</div>
+
+<script>
+// Videos: se reproducen solo cuando se ven
+(function(){
+ var vs=[].slice.call(document.querySelectorAll('.st-desc video'));
+ if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.play().catch(function(){})});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.25});
+ vs.forEach(function(v){io.observe(v)});
+})();
+function mov(d){var r=document.getElementById('tRow');r.scrollBy({left:d*r.firstElementChild.getBoundingClientRect().width+d*12,behavior:'smooth'})}
+// En masa: el nombre del curso sale del título del producto
+(function(){
+ var h=document.querySelector('h1');if(!h)return;
+ var m=h.textContent.match(/(?:Certificaci[oó]n|Curso|Taller)\s+([^\+\-·]+)/i);
+ if(m){document.querySelectorAll('.js-curso').forEach(function(s){s.textContent=m[1].trim()})}
+})();
+</script>
+</body>
+</html>
